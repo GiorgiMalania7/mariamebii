@@ -1,0 +1,736 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ორი მარი</title>
+<meta name="claude:search" content="A playful animated party page for two best friends named Mariam: one a medical student, one a chef. It has a spinning 3D heart, two 3D games (a heart tunnel flyer and a cake tower stacker), two sealed letters, a funny diagnosis quiz, a magic kitchen dish generator, a heart-catching game, a memory card game, a spin wheel of party dares, a friendship meter and a compliment machine, on a deep plum night background with mint, tomato and saffron colors.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Serif+Georgian:wght@700;900&display=swap">
+<style>
+/* Layout: a single party night scroll — hero, the two Maris, a game arcade with tabs, then small surprises */
+:root{
+  --night:#1c1130; --night2:#2a1a46; --card:#34215a; --line:#4c3478;
+  --ink:#fdf0f4; --muted:#c3b0dd;
+  --mint:#7fe3c6; --tomato:#ff6d58; --saffron:#ffc75e; --rose:#ff90bb;
+  --display:"Noto Serif Georgian", Georgia, serif;
+  --body:"Noto Sans Georgian", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);font-weight:800}
+section{padding-block:56px}
+
+/* floating sky */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky span{position:absolute;bottom:-40px;font-size:22px;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+main{position:relative;z-index:1}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:40px;text-align:center;
+  background:radial-gradient(60% 70% at 30% 20%,#4a2470 0%,transparent 70%),radial-gradient(50% 60% at 80% 30%,#5b2040 0%,transparent 70%)}
+.hero h1{font-size:clamp(3.2rem,13vw,8rem);font-weight:900;letter-spacing:-.01em}
+.hero h1 .l{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.hero h1 .amp{color:var(--rose);font-style:italic;padding:0 .15em}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:34ch;margin:18px auto 0}
+.big-btn{margin-top:28px;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:1.1rem;
+  background:linear-gradient(135deg,var(--rose),var(--tomato));color:#2a0d18;box-shadow:0 10px 30px -8px #ff6d5899;transition:transform .15s}
+.big-btn:hover{transform:translateY(-3px) scale(1.03)}
+.big-btn:active{transform:scale(.96)}
+.clock{margin-top:22px;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* two Maris */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
+.flip{perspective:1200px;min-height:360px;border:0;background:none;padding:0;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;min-height:360px;transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;padding:28px;backface-visibility:hidden;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.doc .front{background:linear-gradient(160deg,#1f5c52,#163f45)}
+.doc .back{background:#0f3a36}
+.chef .front{background:linear-gradient(160deg,#8a2e22,#5a1c28)}
+.chef .back{background:#4a1520}
+.face .ico{font-size:64px;line-height:1;animation:bob 3s ease-in-out infinite}
+.face h3{font-size:2rem}
+.doc h3{color:var(--mint)} .chef h3{color:var(--saffron)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;background:#ffffff1f}
+.hint{margin-top:auto;font-size:.85rem;color:var(--muted)}
+.back ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.card-id{font-size:.8rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* arcade */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:22px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:var(--night2);border-radius:999px;padding:10px 18px;font-weight:600;white-space:nowrap;transition:.2s}
+.tab[aria-selected="true"]{background:var(--saffron);color:#2b1a00;border-color:var(--saffron);transform:translateY(-2px)}
+.panel{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,34px);margin-top:10px;border:1px solid var(--line);animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.97);opacity:.4}}
+.panel h3{font-size:1.6rem;margin-bottom:6px}
+.panel .lead{color:var(--muted);margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill-btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--mint);color:#0c2c25;transition:transform .12s}
+.pill-btn:hover{transform:translateY(-2px)}
+.pill-btn.alt{background:var(--saffron);color:#2b1a00}
+.pill-btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.pill-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* quiz */
+.patient{display:flex;gap:16px;align-items:flex-start;background:var(--night2);border-radius:20px;padding:18px;margin-bottom:16px}
+.patient .face-emoji{font-size:48px;line-height:1;flex:0 0 auto}
+.patient p{font-size:1.1rem;min-width:0}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:transparent;border-radius:16px;padding:14px 16px;font-weight:600;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--mint);background:#7fe3c614}
+.opt.right{border-color:var(--mint);background:#7fe3c62a}
+.opt.wrong{border-color:var(--tomato);background:#ff6d581f}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:16px;background:#ffc75e1c;border:1px dashed var(--saffron)}
+.progress{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;margin-bottom:10px}
+
+/* kitchen */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{border:2px solid var(--line);background:var(--night2);border-radius:14px;padding:10px 14px;font-weight:600;transition:.15s;user-select:none}
+.chip.sel{border-color:var(--saffron);background:#ffc75e2a;transform:translateY(-3px) rotate(-2deg)}
+.pot-zone{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:16px}
+@media (max-width:560px){.pot-zone{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.pot{position:relative;width:140px;height:130px}
+.pot .body{position:absolute;bottom:0;left:10px;width:120px;height:80px;background:#6b6f80;border-radius:0 0 50px 50px;border-top:8px solid #8f94a8}
+.pot .bub{position:absolute;bottom:70px;width:14px;height:14px;border-radius:50%;background:var(--saffron);opacity:0}
+.pot.boil .bub{animation:bubble 1s ease-in infinite}
+.pot.boil{animation:shake .25s linear infinite}
+@keyframes bubble{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-60px) scale(1.4)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.dish{min-width:0}
+.dish .name{font-family:var(--display);font-size:1.5rem;color:var(--saffron)}
+.stars{font-size:1.3rem;letter-spacing:4px}
+
+/* catch game */
+.game-box{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(#24164a,#3b1c4b);touch-action:none}
+#catch{display:block;width:100%;height:380px}
+.hud{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#1c1130cc;text-align:center;padding:16px}
+.overlay .score-big{font-family:var(--display);font-size:2.4rem;color:var(--saffron)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted);margin-top:10px}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:0 auto}
+.mcard{aspect-ratio:1;max-width:100%;border:0;border-radius:16px;background:none;perspective:600px;padding:0}
+.mcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.open .in,.mcard.done .in{transform:rotateY(180deg)}
+.mcard .s{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;font-size:clamp(24px,7vw,40px)}
+.mcard .s.f{background:linear-gradient(135deg,var(--rose),#b44e8a);font-family:var(--display);font-size:clamp(16px,4vw,24px);color:#3a0d24;font-weight:900}
+.mcard .s.b{background:var(--night2);border:2px solid var(--line);transform:rotateY(180deg)}
+.mcard.done .s.b{border-color:var(--mint);background:#7fe3c622}
+
+/* wheel */
+.wheel-zone{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media (max-width:640px){.wheel-zone{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.wheel-wrap{position:relative;width:min(320px,82vw);aspect-ratio:1;max-width:100%}
+#wheel{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.8,.18,1);border-radius:50%;box-shadow:0 0 0 8px var(--night2),0 0 40px #ff90bb55}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid var(--saffron);filter:drop-shadow(0 3px 3px #0008);z-index:2}
+.task{font-family:var(--display);font-size:1.4rem;min-height:3em;min-width:0}
+
+/* small surprises */
+.duo-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.meter{height:26px;border-radius:999px;background:var(--night2);overflow:hidden;border:2px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--saffron),var(--rose));transition:width .08s linear}
+.meter-read{font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums;min-height:1.4em}
+.compliment{font-family:var(--display);font-size:1.3rem;min-height:3.2em;color:var(--rose)}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600}
+.who button[aria-pressed="true"]{background:var(--rose);color:#3a0d24;border-color:var(--rose)}
+
+/* secret */
+.secret{text-align:center}
+.lock{font-size:88px;border:0;background:none;line-height:1;transition:transform .15s;margin-top:18px}
+.lock:active{transform:scale(.85)}
+.letter{max-width:560px;margin:24px auto 0;background:#fff6ee;color:#3b1f2a;border-radius:6px;padding:32px 28px;text-align:left;font-size:1.08rem;
+  box-shadow:0 20px 50px -10px #000a;transform:rotate(-1.2deg);animation:unfold .9s cubic-bezier(.3,1.5,.5,1)}
+.letter h3{color:#b43a5f;font-size:1.6rem;margin-bottom:12px}
+.letter p+p{margin-top:12px}
+@keyframes unfold{from{transform:rotate(-1.2deg) scaleY(.1);opacity:0}}
+.taps{color:var(--muted);font-size:.95rem;margin-top:6px}
+.envs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:28px;max-width:760px;margin-inline:auto}
+.env{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.env.j{background:linear-gradient(160deg,#5a1f4a,#34215a);border-color:var(--rose)}
+.env-to{font-family:var(--display);font-size:1.5rem}
+.env.j .env-to{color:var(--rose)} .env.s .env-to{color:var(--saffron)}
+.env-note{font-size:.85rem;color:var(--muted)}
+.letter.s{background:#fff8e6;transform:rotate(1deg)}
+.letter.s h3{color:#b5651d}
+.letter .sign{text-align:right;margin-top:18px;font-family:var(--display);font-size:1.2rem}
+.love-count{margin:20px 0 6px;text-align:center;font-family:var(--display);font-size:clamp(1.8rem,7vw,2.8rem);color:#b43a5f;font-variant-numeric:tabular-nums;line-height:1.1}
+.love-cap{text-align:center;font-size:.95rem;color:#7a4a5a}
+/* 3D */
+.hero3d{display:block;width:190px;height:170px;max-width:100%;margin:0 auto -4px;cursor:grab;touch-action:pan-y}
+.g3d{position:relative;border-radius:20px;overflow:hidden;background:#140b24;touch-action:none;height:440px;user-select:none}
+.g3d canvas{display:block;width:100%;height:100%}
+.hud3{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;font-weight:800;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px #000;z-index:1}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.badge-new{display:inline-block;background:var(--rose);color:#3a0d24;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800;margin-left:6px;vertical-align:middle}
+footer{text-align:center;color:var(--muted);padding-block:40px 60px;font-size:.9rem}
+
+/* music */
+.music{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;
+  border:0;border-radius:999px;padding:12px 18px 12px 14px;font-weight:800;background:linear-gradient(135deg,var(--saffron),var(--rose));color:#2a0d18;box-shadow:0 10px 30px -6px #0009;transition:transform .15s}
+.music:hover{transform:translateY(-2px) scale(1.03)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px;width:22px}
+.eq i{display:block;width:4px;height:5px;background:#2a0d18;border-radius:2px}
+.music.on .eq i{animation:eq .8s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}.music.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.music .lbl{white-space:nowrap}
+@media (max-width:420px){.music .lbl{display:none}.music{padding:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<audio id="song" src="friends.mp3" loop preload="auto"></audio>
+<button class="music" id="musicBtn" aria-pressed="false" aria-label="მუსიკის ჩართვა"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl" id="musicLbl">ჩართე მუსიკა 🎵</span></button>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">დღევანდელი საღამოს მთავარი გმირები</p>
+      <canvas class="hero3d" id="hero3d" aria-label="მბრუნავი 3D გული, დააჭირე ან ატრიალე"></canvas>
+      <h1 id="title" aria-label="მარი და მარი"></h1>
+      <p class="sub">ერთი გულებს მკურნალობს, მეორე გულებს აჭმევს. ეს საიტი ორივეს ეძღვნება. დღეს საღამოს მხოლოდ ვიცინით.</p>
+      <button class="big-btn" id="party">დავიწყოთ წვეულება 🎉</button>
+      <p class="clock" id="clock"></p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">გაიცანით</p>
+      <h2>ორი მარი, ერთი მეგობრობა</h2>
+      <p style="color:var(--muted);margin-top:8px">დააჭირე ბარათს, რომ საიდუმლო სამედიცინო ისტორია და სამზარეულოს დოსიე ნახო.</p>
+      <div class="duo">
+        <button class="flip doc" aria-label="მარი ჯ.-ს ბარათი, დააჭირე შესაბრუნებლად">
+          <div class="flip-in">
+            <div class="face front">
+              <span class="card-id">პირადობა № 001 · მომავალი ექიმი</span>
+              <span class="ico">🩺</span>
+              <h3>მარი ჯ.</h3>
+              <p>მომავალი ექიმი, რომლის ღიმილი ნებისმიერ წამალზე უკეთ მოქმედებს.</p>
+              <div class="tags"><span class="tag">ლამაზი</span><span class="tag">ჭკვიანი</span><span class="tag">საყვარელი</span><span class="tag">ანატომიის დედოფალი</span></div>
+              <span class="hint">დააჭირე ↻</span>
+            </div>
+            <div class="face back">
+              <span class="card-id">სამედიცინო ბარათი</span>
+              <h3>დიაგნოზი: სრულყოფილება</h3>
+              <ul>
+                <li>პულსი: ჩქარდება, როცა გამოცდის შედეგს ხედავს (ყოველთვის კარგია)</li>
+                <li>ძვლების რაოდენობა: 206, ყველას სახელით იცნობს</li>
+                <li>მთავარი სიმპტომი: ყველა ირგვლივ ბედნიერდება</li>
+                <li>რეცეპტი: ხშირი სიცილი, დღეში სამჯერ</li>
+              </ul>
+            </div>
+          </div>
+        </button>
+        <button class="flip chef" aria-label="მარი შ.-ს ბარათი, დააჭირე შესაბრუნებლად">
+          <div class="flip-in">
+            <div class="face front">
+              <span class="card-id">პირადობა № 002 · შეფ-მზარეული</span>
+              <span class="ico">👩‍🍳</span>
+              <h3>მარი შ.</h3>
+              <p>შეფი, რომლის ხელში ჩვეულებრივი ვახშამი დღესასწაულად იქცევა.</p>
+              <div class="tags"><span class="tag">ლამაზი</span><span class="tag">ჭკვიანი</span><span class="tag">გემოვნებით</span><span class="tag">ტაფის ოსტატი</span></div>
+              <span class="hint">დააჭირე ↻</span>
+            </div>
+            <div class="face back">
+              <span class="card-id">სამზარეულოს დოსიე</span>
+              <h3>საიდუმლო ინგრედიენტი: სიყვარული</h3>
+              <ul>
+                <li>მარილის ზომა: „თვალზე“, და ყოველთვის ზუსტად</li>
+                <li>ყველაზე სახიფათო იარაღი: ხის კოვზი</li>
+                <li>მიშლენის ვარსკვლავები: ჯერ არ დაუთვლიათ, ბევრია</li>
+                <li>სუპერძალა: მაცივრის ნარჩენებიდან შედევრი</li>
+              </ul>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">თამაშების დარბაზი</p>
+      <h2>ხუთი თამაში ერთი საღამოსთვის</h2>
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-p="p-quiz">🩺 მარის კლინიკა</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p-kitchen">🍳 მაგიური ქვაბი</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p-catch">💖 დაიჭირე გულები</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p-mem">🃏 მეხსიერება</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p-wheel">🎡 ბედის ბორბალი</button>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="panel" id="p-quiz" role="tabpanel">
+        <h3>ექიმი მარის კლინიკა</h3>
+        <p class="lead">პაციენტები რიგში დგანან. დასვი დიაგნოზი. თუ შეცდები, არაფერი, აქ ყველა გადარჩება.</p>
+        <div id="quiz"></div>
+      </div>
+
+      <!-- KITCHEN -->
+      <div class="panel" id="p-kitchen" role="tabpanel" hidden>
+        <h3>შეფ მარის მაგიური ქვაბი</h3>
+        <p class="lead">აირჩიე სამი ინგრედიენტი, ჩაყარე ქვაბში და ნახე, რა შედევრი გამოვა.</p>
+        <div class="chips" id="chips"></div>
+        <div class="row"><button class="pill-btn alt" id="cook" disabled>მოხარშე! 🔥</button><span id="selCount" style="color:var(--muted)">არჩეულია 0 / 3</span></div>
+        <div class="pot-zone">
+          <div class="pot" id="pot" aria-hidden="true">
+            <span class="bub" style="left:30px;animation-delay:0s"></span>
+            <span class="bub" style="left:62px;animation-delay:.3s"></span>
+            <span class="bub" style="left:92px;animation-delay:.6s"></span>
+            <div class="body"></div>
+          </div>
+          <div class="dish" id="dish" aria-live="polite"><p style="color:var(--muted)">ქვაბი ცარიელია და მოუთმენლად გელოდება.</p></div>
+        </div>
+      </div>
+
+      <!-- CATCH -->
+      <div class="panel" id="p-catch" role="tabpanel" hidden>
+        <h3>დაიჭირე გულები</h3>
+        <p class="lead">მოძრაობდი თითით, მაუსით ან ისრებით. 30 წამი გაქვს. ვინ მეტს დაიჭერს, ექიმი თუ შეფი?</p>
+        <div class="hud"><span id="hudScore">ქულა: 0</span><span id="hudBest">რეკორდი: 0</span><span id="hudTime">⏱ 30</span></div>
+        <div class="game-box" id="gbox">
+          <canvas id="catch"></canvas>
+          <div class="overlay" id="gover">
+            <div class="score-big" id="gtitle">მზად ხარ?</div>
+            <p id="gmsg">გული +1 · ვარსკვლავი +3 · ხინკალი +5 · გამოცდა და დამწვარი ტაფა −3</p>
+            <button class="pill-btn alt" id="gstart">დაწყება</button>
+          </div>
+        </div>
+        <div class="legend"><span>💖 +1</span><span>⭐ +3</span><span>🥟 +5</span><span>📚 −3</span><span>🔥 −3</span></div>
+      </div>
+
+      <!-- MEMORY -->
+      <div class="panel" id="p-mem" role="tabpanel" hidden>
+        <h3>მეხსიერება: საავადმყოფო თუ სამზარეულო?</h3>
+        <p class="lead">იპოვე წყვილები. ექიმის ხელსაწყოები და შეფის კერძები ერთმანეთში აირია.</p>
+        <div class="row" style="justify-content:space-between;margin-bottom:14px"><span id="memStat" style="font-variant-numeric:tabular-nums">სვლები: 0 · წყვილები: 0 / 8</span><button class="pill-btn ghost" id="memReset">თავიდან</button></div>
+        <div class="mem" id="mem"></div>
+      </div>
+
+      <!-- WHEEL -->
+      <div class="panel" id="p-wheel" role="tabpanel" hidden>
+        <h3>ბედის ბორბალი</h3>
+        <p class="lead">დაატრიალე და შეასრულე დავალება. უარის თქმა არ შეიძლება, ეს წესია.</p>
+        <div class="wheel-zone">
+          <div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" width="640" height="640"></canvas></div>
+          <div style="display:grid;gap:16px;min-width:0">
+            <p class="task" id="task" aria-live="polite">ბორბალი გელოდება…</p>
+            <div><button class="pill-btn" id="spin">დაატრიალე 🎡</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">ახალი · მესამე განზომილება</p>
+      <h2>3D სამყარო <span class="badge-new">ახალი</span></h2>
+      <p style="color:var(--muted);margin-top:8px">ორი ნამდვილი 3D თამაში. ერთი მარი ჯ.-სთვის, მეორე მარი შ.-სთვის. მერე გაცვალეთ და ნახეთ, ვინ აჯობებს.</p>
+      <div class="tabs" role="tablist" id="tabs3">
+        <button class="tab" role="tab" aria-selected="true" data-p="p-run">💖 გულების გვირაბი</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p-stack">🎂 ტორტის კოშკი</button>
+      </div>
+
+      <div class="panel" id="p-run" role="tabpanel">
+        <h3>გულების გვირაბი</h3>
+        <p class="lead">3D გული მიფრინავს ვარსკვლავების გვირაბში. შეაგროვე გულები და ხინკალი, აარიდე წიგნებს, მაღვიძარას და ნემსებს. გადაადგილება: ისრებით, გასრიალებით ან ეკრანის მარცხენა/მარჯვენა მხარეზე დაჭერით.</p>
+        <div class="g3d" id="runBox">
+          <div class="hud3"><span id="runScore">ქულა: 0</span><span id="runBest">რეკორდი: 0</span><span id="runLives">💖💖💖</span></div>
+          <div class="overlay" id="runOver">
+            <div class="score-big" id="runTitle">მზად ხარ, მარი?</div>
+            <p id="runMsg">💖 +1 · ⭐ +3 · 🥟 +5 · 📚 ⏰ 💉 სიცოცხლეს გართმევს</p>
+            <button class="pill-btn alt" id="runStart">გაფრენა 🚀</button>
+          </div>
+        </div>
+        <div class="ctrl"><button class="pill-btn ghost" id="runL" aria-label="მარცხნივ">← მარცხნივ</button><button class="pill-btn ghost" id="runR" aria-label="მარჯვნივ">მარჯვნივ →</button></div>
+      </div>
+
+      <div class="panel" id="p-stack" role="tabpanel" hidden>
+        <h3>შეფ მარის ტორტის კოშკი</h3>
+        <p class="lead">ააშენე ყველაზე მაღალი ტორტი. ფენა მოძრაობს; დააჭირე ეკრანს ან Space-ს, რომ დადო. რაც გადაცდება, ჩამოიჭრება. ზუსტი დადება ფენას ინარჩუნებს.</p>
+        <div class="g3d" id="stackBox">
+          <div class="hud3"><span id="stackScore">ფენა: 0</span><span id="stackBest">რეკორდი: 0</span><span id="stackCombo"></span></div>
+          <div class="overlay" id="stackOver">
+            <div class="score-big" id="stackTitle">ტორტის კოშკი</div>
+            <p id="stackMsg">რამდენ სართულიან ტორტს ააშენებ?</p>
+            <button class="pill-btn alt" id="stackStart">დავიწყოთ 🎂</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">პატარა სიურპრიზები</p>
+      <h2>მეცნიერული გაზომვები</h2>
+      <div class="duo-tools">
+        <div class="tool">
+          <h3>მეგობრობის სკანერი</h3>
+          <p style="color:var(--muted)">ლაბორატორიული ტესტი: რამდენად ძლიერია ორი მარის მეგობრობა?</p>
+          <div class="meter"><i id="meterBar"></i></div>
+          <div class="meter-read" id="meterRead">0%</div>
+          <div><button class="pill-btn" id="scan">დასკანერება</button></div>
+        </div>
+        <div class="tool">
+          <h3>კომპლიმენტების მანქანა</h3>
+          <div class="who" id="who">
+            <button aria-pressed="true" data-w="doc">მარი ჯ.-ს</button>
+            <button aria-pressed="false" data-w="chef">მარი შ.-ს</button>
+            <button aria-pressed="false" data-w="both">ორივეს</button>
+          </div>
+          <p class="compliment" id="comp" aria-live="polite">დააჭირე ღილაკს და მანქანა ამუშავდება.</p>
+          <div><button class="pill-btn alt" id="compBtn">ახალი კომპლიმენტი ✨</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secret">
+    <div class="wrap">
+      <p class="eyebrow">დალუქულია</p>
+      <h2>ორი წერილი ორ მარის</h2>
+      <p style="color:var(--muted);margin-top:8px">თითო კონვერტი თითო მარისთვის. გასახსნელად დააკაკუნეთ.</p>
+      <div class="envs">
+        <div class="env j">
+          <p class="env-to">მარი ჯ.-ს</p>
+          <p class="env-note">პირადი · ძალიან მნიშვნელოვანი</p>
+          <button class="lock" id="lockJ" aria-label="დააკაკუნე მარი ჯ.-ს კონვერტზე">💌</button>
+          <p class="taps" id="tapsJ">დარჩა 7 კაკუნი</p>
+        </div>
+        <div class="env s">
+          <p class="env-to">მარი შ.-ს</p>
+          <p class="env-note">მეგობრული · თბილი</p>
+          <button class="lock" id="lockS" aria-label="დააკაკუნე მარი შ.-ს კონვერტზე">✉️</button>
+          <p class="taps" id="tapsS">დარჩა 3 კაკუნი</p>
+        </div>
+      </div>
+      <div id="letterJ"></div>
+      <div id="letterS"></div>
+    </div>
+  </section>
+
+  <footer>გაკეთებულია დიდი სიყვარულით ორი მარისთვის · <span id="year"></span></footer>
+</main>
+
+<script>
+/* ---------- sound ---------- */
+let AC=null;
+function beep(f=600,d=.12,type='sine',v=.08){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+function melody(notes){notes.forEach((n,i)=>setTimeout(()=>beep(n,.18,'triangle',.07),i*130))}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- title ---------- */
+(function(){const h=document.getElementById('title');const parts=[['მარი',''],['&','amp'],['მარი','']];let k=0;
+parts.forEach(([w,c])=>{if(c){const s=document.createElement('span');s.className='l amp';s.textContent=w;s.style.animationDelay=(k++*.12)+'s';h.appendChild(s);return}
+[...w].forEach(ch=>{const s=document.createElement('span');s.className='l';s.textContent=ch;s.style.animationDelay=(k++*.12)+'s';h.appendChild(s)})})})();
+
+/* ---------- sky ---------- */
+(function(){const sky=document.getElementById('sky');const items=['💖','✨','🩺','🍰','💕','⭐','🧁','💊','🌸'];
+for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=items[i%items.length];s.style.left=Math.random()*100+'%';s.style.animationDuration=(14+Math.random()*16)+'s';s.style.animationDelay=(-Math.random()*25)+'s';s.style.fontSize=(14+Math.random()*18)+'px';sky.appendChild(s)}})();
+
+/* ---------- confetti ---------- */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],running=false;
+function sizeC(){cv.width=innerWidth;cv.height=innerHeight}sizeC();addEventListener('resize',sizeC);
+function confetti(n=160,emoji=false){const cols=['#7fe3c6','#ff6d58','#ffc75e','#ff90bb','#c3b0dd'];
+for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:rnd(cols),a:Math.random()*6,va:(Math.random()-.5)*.3,life:0,e:emoji&&Math.random()<.35?rnd(['💖','✨','🎉','💕']):null});
+if(!running){running=true;requestAnimationFrame(tickC)}}
+function tickC(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);
+if(p.e){cx.font='22px serif';cx.fillText(p.e,-11,8)}else{cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2)}cx.restore()});
+parts=parts.filter(p=>p.y<innerHeight+40&&p.life<400);if(parts.length)requestAnimationFrame(tickC);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}}
+const song=document.getElementById('song'),mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl');song.volume=.7;
+function setMusic(on){if(on){const p=song.play();if(p&&p.catch)p.catch(()=>setMusic(false))}else song.pause()}
+song.addEventListener('play',()=>{mBtn.classList.add('on');mBtn.setAttribute('aria-pressed','true');mBtn.setAttribute('aria-label','მუსიკის გაჩერება');mLbl.textContent='მუსიკა ჩართულია'});
+song.addEventListener('pause',()=>{mBtn.classList.remove('on');mBtn.setAttribute('aria-pressed','false');mBtn.setAttribute('aria-label','მუსიკის ჩართვა');mLbl.textContent='ჩართე მუსიკა 🎵'});
+mBtn.addEventListener('click',()=>setMusic(song.paused));
+document.getElementById('party').addEventListener('click',()=>{confetti(220,true);melody([523,659,784,1046,784,1046]);if(song.paused)setMusic(true)});
+
+/* ---------- clock ---------- */
+function clock(){const d=new Date();const h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');
+let mood=h>=18||h<4?'წვეულების დროა 🌙':h<12?'დილაა, მაგრამ საღამოს ველოდებით ☀️':'საღამომდე ცოტა დარჩა ⏳';
+document.getElementById('clock').textContent=`ახლა ${h}:${m} · ${mood}`}clock();setInterval(clock,20000);
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ---------- flip cards ---------- */
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');beep(b.classList.contains('on')?880:440,.15,'triangle')}));
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('#tabs .tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.p).hidden=x!==t});beep(700,.08);if(t.dataset.p==='p-catch')sizeGame();if(t.dataset.p==='p-wheel')drawWheel()}));
+
+/* ---------- quiz ---------- */
+const Q=[
+ {e:'🤤',s:'პაციენტი ამბობს: „ხინკალს რომ ვხედავ, გული მიჩქარდება და ხელები თავისით მიიწევს“.',o:['ხინკალური ტაქიკარდია','ბროკოლის დეფიციტი','მწვავე სალათიტი'],a:0,v:'სწორია! მკურნალობა: ათი ხინკალი, კუდები თეფშის კიდეზე. შეფ მარი მოამზადებს.'},
+ {e:'📱',s:'პაციენტი ყოველ ორ წუთში ტელეფონს ამოწმებს. „იქნებ მომწერა?“',o:['ქრონიკული ზარმაცობა','მწვავე მოლოდინიტი','ტელეფონის ალერგია'],a:1,v:'ზუსტია! რეცეპტი: ტელეფონი გვერდზე, მეგობრები ახლოს, ტორტი მაგიდაზე.'},
+ {e:'🍰',s:'პაციენტი ტორტს უყურებს და ამბობს: „მხოლოდ ერთ ნაჭერს“. მერე მესამეს ჭამს.',o:['ტორტ-ამნეზია','გლუტენის შიში','დიეტის აპოკალიფსი'],a:0,v:'ბრწყინვალე დიაგნოზი! პროგნოზი: მეოთხე ნაჭერიც მოსალოდნელია.'},
+ {e:'😴',s:'ორშაბათს პაციენტი ვერ იღვიძებს, პარასკევ საღამოს კი დილამდე ცეკვავს.',o:['კვირის დღეების სინდრომი','ფეხების ჰიპერაქტივობა','უბრალოდ ცუდი ბედი'],a:0,v:'მართალი ხარ! სამწუხაროდ, სამედიცინო მეცნიერება ამას ჯერ ვერ კურნავს.'},
+ {e:'🪞',s:'პაციენტი სარკეში იყურება და ვერ იჯერებს, რამდენად ლამაზია.',o:['თვალის დაღლილობა','მარიამის სინდრომი','სარკის დეფექტი'],a:1,v:'რა თქმა უნდა! მარიამის სინდრომი არ იკურნება. ის უბრალოდ ასეა და იქნება სამუდამოდ.'},
+ {e:'🧂',s:'შეფი ამბობს „მარილი თვალზე“, და კერძი იდეალური გამოდის. ეჭვიანი კოლეგები შოკში არიან.',o:['მაგია','კულინარიული გენიოსობა','ორივე ერთად'],a:2,v:'ზუსტად! ორი მარის შემთხვევაში პასუხი ყოველთვის „ორივე ერთად“ არის.'}
+];
+let qi=0,qs=0;const quiz=document.getElementById('quiz');
+function renderQ(){if(qi>=Q.length){quiz.innerHTML=`<div class="patient"><span class="face-emoji">🏆</span><p><b>კლინიკა დაიხურა!</b> სწორი დიაგნოზები: ${qs} / ${Q.length}. ${qs>=5?'დიპლომი უკვე ფოსტაში გზაშია, ექიმო მარი!':qs>=3?'კარგი ექიმი ხარ, ცოტა ხინკალი და იდეალური იქნები.':'პაციენტები მაინც კმაყოფილები არიან. მთავარია ღიმილი!'}</p></div><button class="pill-btn" id="qagain">კიდევ ერთხელ</button>`;
+document.getElementById('qagain').onclick=()=>{qi=0;qs=0;renderQ()};if(qs>=4)confetti(150,true);melody([659,784,1046]);return}
+const q=Q[qi];quiz.innerHTML=`<p class="progress">პაციენტი ${qi+1} / ${Q.length} · სწორი: ${qs}</p><div class="patient"><span class="face-emoji">${q.e}</span><p>${q.s}</p></div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="qv"></div>`;
+quiz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;quiz.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('right')});
+if(i===q.a){qs++;beep(880,.15,'triangle');setTimeout(()=>beep(1175,.2,'triangle'),120)}else{b.classList.add('wrong');beep(200,.25,'sawtooth',.05)}
+document.getElementById('qv').innerHTML=`<div class="verdict">${i===q.a?'':'<b>ოჰ, არა!</b> '}${q.v}</div><div style="margin-top:14px"><button class="pill-btn" id="qn">შემდეგი პაციენტი →</button></div>`;
+document.getElementById('qn').onclick=()=>{qi++;renderQ()}})}
+renderQ();
+
+/* ---------- kitchen ---------- */
+const ING=[['🧀','იმერული ყველი'],['🌰','ნიგოზი'],['🍫','შოკოლადი'],['🌿','ქინძი'],['🍓','მარწყვი'],['🌶️','წიწაკა'],['🍯','თაფლი'],['🍋','ლიმონი'],['🧄','ნიორი'],['🍅','პომიდორი'],['🥚','კვერცხი'],['🍇','ჩურჩხელა']];
+const ADJ=['ზეციური','მარისეული','სამეფო','სიყვარულით ნაზავი','იდუმალი','ფეხბურთელების საოცნებო','აბრეშუმივით ნაზი','კოსმოსური','შუაღამის','ბებიის დასალოცი'];
+const NOUN=['ხაჭაპური','ფონდიუ','ჩაშუშული','სუფლე','ტარტალეტი','ფხალი','ელარჯი','ტირამისუ','ბლინი','ჩიხირთმა'];
+const REVIEW=['კრიტიკოსი ტიროდა სიხარულით.','გორდონ რამზიმ რეცეპტი ითხოვა.','ექიმმა მარიმ ჯანმრთელობისთვის სასარგებლოდ გამოაცხადა.','მეზობლებმა კარზე დააკაკუნეს, სუნმა მოიყვანა.','ეს კერძი ისტორიის წიგნებში შევა.','ბებია ამაყობს.'];
+let sel=[];const chips=document.getElementById('chips'),cookB=document.getElementById('cook');
+ING.forEach(([e,n],i)=>{const b=document.createElement('button');b.className='chip';b.textContent=`${e} ${n}`;b.onclick=()=>{
+if(sel.includes(i)){sel=sel.filter(x=>x!==i);b.classList.remove('sel')}else if(sel.length<3){sel.push(i);b.classList.add('sel');beep(500+sel.length*150,.1)}
+document.getElementById('selCount').textContent=`არჩეულია ${sel.length} / 3`;cookB.disabled=sel.length!==3};chips.appendChild(b)});
+cookB.onclick=()=>{const pot=document.getElementById('pot'),dish=document.getElementById('dish');pot.classList.add('boil');cookB.disabled=true;
+dish.innerHTML='<p>ბუყბუყებს… შეფი მარი ურევს… 🥄</p>';let k=0;const iv=setInterval(()=>beep(300+Math.random()*300,.06,'square',.03),120);
+setTimeout(()=>{clearInterval(iv);pot.classList.remove('boil');const names=sel.map(i=>ING[i][1]);const emo=sel.map(i=>ING[i][0]).join('');
+const stars=3+Math.floor(Math.random()*3);dish.innerHTML=`<p class="eyebrow">მზადაა ${emo}</p><p class="name">${rnd(ADJ)} ${rnd(NOUN)} „${names[0]}ით“, à la მარი</p><p class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="color:var(--muted)">შედგენილობა: ${names.join(', ')}. ${rnd(REVIEW)}</p>`;
+confetti(90,true);melody([523,659,784]);cookB.disabled=false},2200)};
+
+/* ---------- catch game ---------- */
+const gc=document.getElementById('catch'),g=gc.getContext('2d'),gbox=document.getElementById('gbox');
+let GW=600,GH=380,dpr=1,bx=300,items=[],score=0,best=0,timeLeft=30,playing=false,lastSpawn=0,lastT=0,keys={};
+try{best=+localStorage.getItem('mari-best')||0}catch(e){}
+document.getElementById('hudBest').textContent='რეკორდი: '+best;
+function sizeGame(){dpr=window.devicePixelRatio||1;GW=gbox.clientWidth||600;GH=380;gc.width=GW*dpr;gc.height=GH*dpr;g.setTransform(dpr,0,0,dpr,0,0);bx=Math.min(bx,GW-40);drawGame()}
+addEventListener('resize',()=>{if(!document.getElementById('p-catch').hidden)sizeGame()});
+const KINDS=[{e:'💖',p:1,w:46},{e:'⭐',p:3,w:16},{e:'🥟',p:5,w:7},{e:'📚',p:-3,w:15},{e:'🔥',p:-3,w:13}];
+function pick(){let t=KINDS.reduce((s,k)=>s+k.w,0),r=Math.random()*t;for(const k of KINDS){if((r-=k.w)<0)return k}return KINDS[0]}
+function pointer(e){const r=gc.getBoundingClientRect();bx=Math.max(36,Math.min(GW-36,(e.clientX-r.left)))}
+gc.addEventListener('pointermove',pointer);gc.addEventListener('pointerdown',pointer);
+addEventListener('keydown',e=>{if(playing&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{keys[e.key]=false});
+let floats=[];
+function drawGame(){g.clearRect(0,0,GW,GH);
+g.font='30px serif';g.textAlign='center';g.textBaseline='middle';items.forEach(it=>g.fillText(it.k.e,it.x,it.y));
+// basket: a cooking pot with a heart
+g.fillStyle='#ffc75e';g.beginPath();g.roundRect?g.roundRect(bx-36,GH-46,72,32,[4,4,18,18]):g.rect(bx-36,GH-46,72,32);g.fill();
+g.fillStyle='#ff6d58';g.fillRect(bx-44,GH-48,88,7);g.font='16px serif';g.fillText('💗',bx,GH-28);
+floats.forEach(f=>{g.globalAlpha=Math.max(0,1-f.t/40);g.font='bold 20px sans-serif';g.fillStyle=f.p>0?'#7fe3c6':'#ff6d58';g.fillText((f.p>0?'+':'')+f.p,f.x,f.y-f.t);g.globalAlpha=1})}
+function loop(t){if(!playing)return;const dt=Math.min(50,t-(lastT||t));lastT=t;
+if(keys.ArrowLeft)bx=Math.max(36,bx-dt*.6);if(keys.ArrowRight)bx=Math.min(GW-36,bx+dt*.6);
+const speedUp=1+(30-timeLeft)/25;if(t-lastSpawn>Math.max(260,650-(30-timeLeft)*14)){lastSpawn=t;items.push({k:pick(),x:24+Math.random()*(GW-48),y:-20,v:(.12+Math.random()*.1)*speedUp})}
+items.forEach(it=>it.y+=it.v*dt);
+items=items.filter(it=>{if(it.y>GH-56&&it.y<GH-18&&Math.abs(it.x-bx)<44){score+=it.k.p;floats.push({x:it.x,y:it.y,p:it.k.p,t:0});it.k.p>0?beep(600+it.k.p*120,.08,'triangle'):beep(160,.18,'sawtooth',.05);return false}return it.y<GH+30});
+floats.forEach(f=>f.t++);floats=floats.filter(f=>f.t<40);
+document.getElementById('hudScore').textContent='ქულა: '+score;drawGame();requestAnimationFrame(loop)}
+function startGame(){sizeGame();score=0;items=[];floats=[];timeLeft=30;playing=true;lastT=0;document.getElementById('gover').hidden=true;document.getElementById('hudTime').textContent='⏱ 30';
+const iv=setInterval(()=>{timeLeft--;document.getElementById('hudTime').textContent='⏱ '+timeLeft;if(timeLeft<=0){clearInterval(iv);endGame()}},1000);requestAnimationFrame(loop)}
+function endGame(){playing=false;const nb=score>best;if(nb){best=score;try{localStorage.setItem('mari-best',best)}catch(e){}document.getElementById('hudBest').textContent='რეკორდი: '+best}
+document.getElementById('gtitle').textContent=score+' ქულა!';
+document.getElementById('gmsg').textContent=nb?'ახალი რეკორდი! ახლა მეორე მარის ჯერია, აჯობოს თუ შეუძლია 😏':score>25?'საოცარია! ექიმიც და შეფიც ამაყობენ.':'კარგი იყო! კიდევ სცადე, გულები გელოდება.';
+document.getElementById('gstart').textContent='კიდევ ერთხელ';document.getElementById('gover').hidden=false;if(nb)confetti(160,true);melody([784,659,523,784,1046])}
+document.getElementById('gstart').onclick=startGame;
+
+/* ---------- memory ---------- */
+const MEM=['🩺','💊','🩻','🧪','🍳','🧁','🍝','🥐'];let mOpen=[],mMoves=0,mPairs=0,mLock=false;
+function buildMem(){const m=document.getElementById('mem');m.innerHTML='';mOpen=[];mMoves=0;mPairs=0;mLock=false;statMem();
+[...MEM,...MEM].sort(()=>Math.random()-.5).forEach(e=>{const b=document.createElement('button');b.className='mcard';b.dataset.e=e;b.setAttribute('aria-label','დახურული ბარათი');
+b.innerHTML=`<div class="in"><div class="s f">მ</div><div class="s b">${e}</div></div>`;b.onclick=()=>flipMem(b);m.appendChild(b)})}
+function statMem(){document.getElementById('memStat').textContent=`სვლები: ${mMoves} · წყვილები: ${mPairs} / 8`}
+function flipMem(b){if(mLock||b.classList.contains('open')||b.classList.contains('done'))return;b.classList.add('open');b.setAttribute('aria-label',b.dataset.e);beep(650,.07);mOpen.push(b);
+if(mOpen.length===2){mMoves++;const[a,c]=mOpen;if(a.dataset.e===c.dataset.e){a.classList.add('done');c.classList.add('done');mOpen=[];mPairs++;beep(988,.15,'triangle');
+if(mPairs===8){setTimeout(()=>{confetti(200,true);melody([523,659,784,1046,1318]);document.getElementById('memStat').textContent=`გამარჯვება! ${mMoves} სვლაში. ${mMoves<=12?'ეს უკვე ექიმის მეხსიერებაა 🧠':'ყოჩაღ! 🎉'}`},400)}}
+else{mLock=true;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');a.setAttribute('aria-label','დახურული ბარათი');c.setAttribute('aria-label','დახურული ბარათი');mOpen=[];mLock=false},800)}
+if(mPairs<8)statMem()}}
+document.getElementById('memReset').onclick=buildMem;buildMem();
+
+/* ---------- wheel ---------- */
+const TASKS=[
+ ['💃','იცეკვე','ექიმმა მარიმ უნდა იცეკვოს 30 წამი, მუსიკის გარეშეც.'],
+ ['📸','სელფი','ორივე მარიმ ერთად გადაიღეთ სელფი ყველაზე სასაცილო სახით.'],
+ ['💬','3 კომპლიმენტი','თქვით ერთმანეთზე სამ-სამი კომპლიმენტი. გულწრფელად!'],
+ ['🎤','იმღერე','შეფმა მარიმ შეასრულოს საყვარელი სიმღერის მისამღერი.'],
+ ['🫀','პულსი','ექიმმა მარიმ შეფს „გაუსინჯოს“ პულსი და დასვას დიაგნოზი.'],
+ ['🍰','რეცეპტი','შეფმა მარიმ ექიმს „დაუნიშნოს“ დესერტი, დღეში სამჯერ.'],
+ ['🥂','სადღეგრძელო','ასწიეთ ჭიქები და თქვით სადღეგრძელო თქვენს მეგობრობაზე.'],
+ ['📱','ბოლო ფოტო','ორივემ აჩვენეთ ტელეფონში ბოლო გადაღებული ფოტო. ახსნა სავალდებულოა!'],
+ ['🤭','საიდუმლო','მოყევით, როგორ გაიცანით ერთმანეთი, ორივემ თავისი ვერსია.'],
+ ['🎭','პაროდია','ერთმანეთის გაპაროდიება 20 წამით. ჯერ ექიმი, მერე შეფი.']
+];
+const wc=document.getElementById('wheel'),w=wc.getContext('2d');let rot=0,spinning=false;
+function drawWheel(){const N=TASKS.length,R=310,C=320,seg=Math.PI*2/N;const cols=['#ff90bb','#7fe3c6','#ffc75e','#ff6d58','#b08ae0'];w.clearRect(0,0,640,640);
+TASKS.forEach((t,i)=>{const a0=-Math.PI/2+i*seg;w.beginPath();w.moveTo(C,C);w.arc(C,C,R,a0,a0+seg);w.closePath();w.fillStyle=cols[i%cols.length];w.fill();w.strokeStyle='#1c1130';w.lineWidth=4;w.stroke();
+w.save();w.translate(C,C);w.rotate(a0+seg/2);w.textAlign='right';w.textBaseline='middle';w.fillStyle='#2a0f22';w.font='bold 24px "Noto Sans Georgian", sans-serif';w.fillText(t[1],R-26,2);w.restore();
+w.save();w.translate(C,C);w.rotate(a0+seg/2);w.font='34px serif';w.textAlign='center';w.textBaseline='middle';w.fillText(t[0],95,0);w.restore()});
+w.beginPath();w.arc(C,C,46,0,Math.PI*2);w.fillStyle='#1c1130';w.fill();w.font='40px serif';w.textAlign='center';w.textBaseline='middle';w.fillText('💖',C,C+2)}
+drawWheel();if(document.fonts)document.fonts.ready.then(drawWheel);
+document.getElementById('spin').onclick=()=>{if(spinning)return;spinning=true;const N=TASKS.length,seg=360/N;rot+=360*6+Math.random()*360;wc.style.transform=`rotate(${rot}deg)`;
+document.getElementById('task').textContent='ტრიალებს… 🌀';let ticks=0;const iv=setInterval(()=>{beep(900,.03,'square',.03);if(++ticks>28)clearInterval(iv)},150);
+setTimeout(()=>{const idx=Math.floor((((360-rot%360)%360))/seg)%N;document.getElementById('task').textContent=TASKS[idx][0]+' '+TASKS[idx][2];spinning=false;confetti(80);melody([659,880])},4700)};
+
+/* ---------- friendship meter ---------- */
+document.getElementById('scan').onclick=function(){const bar=document.getElementById('meterBar'),rd=document.getElementById('meterRead');this.disabled=true;let v=0;
+const iv=setInterval(()=>{v+=Math.random()*4+1;if(v<100){bar.style.width=v+'%';rd.textContent=Math.floor(v)+'%';if(Math.floor(v)%10===0)beep(400+v*6,.04)}
+else{clearInterval(iv);bar.style.width='100%';let o=100;const iv2=setInterval(()=>{o+=Math.floor(Math.random()*90+40);rd.textContent=o+'% ⚠️';beep(1200,.03,'square',.03);
+if(o>900){clearInterval(iv2);rd.textContent='∞ · ხელსაწყომ ვერ გაუძლო 💥';confetti(200,true);melody([523,784,1046,1318]);this.disabled=false;this.textContent='ხელახლა გაზომვა'}},120)}},45)};
+
+/* ---------- compliments ---------- */
+const COMP={doc:['შენი ღიმილი ყველაზე ეფექტური ტკივილგამაყუჩებელია.','ანატომიის წიგნი შენ გიყურებს და სწავლობს.','პაციენტები ჯანმრთელდებიან, უბრალოდ შენი დანახვით.','ჭკუით ლექტორებს აჯობებ, სილამაზით კი ყველას ერთად.','შენთან ერთად თეთრი ხალათიც მოდის ჩვენებაა.','ერთ დღეს შენი სახელით კლინიკას დაარქმევენ.'],
+chef:['შენი კერძების სუნზე ვარსკვლავებიც ჩამოდიან.','ხახვიც კი ტირის სიხარულით, როცა შენ ჭრი.','რესტორნის კრიტიკოსები შენზე ოცნებობენ.','შენ ერთი ქვაბით უფრო მეტ ადამიანს აბედნიერებ, ვიდრე სხვები მთელი ცხოვრებით.','ლამაზი, ჭკვიანი და ხაჭაპურიც შეგიძლია. ეს უსამართლოა სხვებისთვის.','შენი სამზარეულო ყველაზე თბილი ადგილია ქალაქში.'],
+both:['ორი მარი ერთად: ერთი ჯანმრთელობას გვჩუქნის, მეორე ბედნიერებას.','თქვენი მეგობრობა ისეთივე იშვიათია, როგორც კარგად გამოცხობილი ხაჭაპური ღამის სამ საათზე.','ექიმი და შეფი ერთ ოთახში ნიშნავს: დანაყრებულები და ჯანმრთელები ვიქნებით.','როცა თქვენ იცინით, ირგვლივ ყველაფერი ნათდება.','ლამაზი × 2, ჭკვიანი × 2, საყვარელი × ∞.']};
+let who='doc',lastC='';document.querySelectorAll('#who button').forEach(b=>b.onclick=()=>{who=b.dataset.w;document.querySelectorAll('#who button').forEach(x=>x.setAttribute('aria-pressed',x===b));beep(600,.06)});
+document.getElementById('compBtn').onclick=()=>{let c;do{c=rnd(COMP[who])}while(c===lastC&&COMP[who].length>1);lastC=c;const el=document.getElementById('comp');el.style.opacity=0;setTimeout(()=>{el.textContent=c;el.style.transition='opacity .4s';el.style.opacity=1},150);melody([784,988])};
+
+/* ---------- letters ---------- */
+const LETTER_J=`<div class="letter" id="ljBox">
+<h3>ჩემო მარი,</h3>
+<p>ამ საიტზე ყოველ ღილაკს რომ ვამატებდი, თვალწინ შენი სიცილი მედგა. ის სიცილი, თვალებიდან რომ იწყება და მერე მთელ ოთახს ავსებს. მთელი ეს გვერდი, ყველა გული, ყველა ვარსკვლავი და ყველა სულელური თამაში დღეს საღამოს ერთი მიზეზით არსებობს: რომ შენ გაიცინო.</p>
+<p>შენ ის ადამიანი ხარ, ვინც ღამეებს წიგნებთან ათენებს, რომ ოდესმე სხვას უშველოს. და მაინც პოულობ დროს და ძალას, რომ ჩემი დღეც გაალამაზო. ზოგჯერ მიკვირს, როგორ ეტევა ერთ ადამიანში ამდენი სილამაზე, ამდენი ჭკუა და ამდენი სითბო ერთად.</p>
+<p>მიყვარს, როცა რამეს მიხსნი და თვალები გიბრწყინავს. მიყვარს, როცა დაღლილი ხარ და მაინც იცინი. მიყვარს შენი ხმა, შენი ჯიუტობაც, შენი ზრუნვაც, და ისიც, როგორ ზრუნავ ყველაზე, თავის თავზე ბოლოს რომ ფიქრობ.</p>
+<p>შენ თვითონ იცი, რომ გული წუთში 60-დან 100-მდე იცემს. ჩემი, როცა შენზე ვფიქრობ, ამ ნორმაში ვერ ეტევა. დიაგნოზი თვითონ დასვი, ექიმო. ოღონდ იცოდე: მკურნალობა არ მინდა. ეს „დაავადება“ ჩემი ყველაზე საყვარელი რამაა.</p>
+<p>ყოველ რთულ გამოცდაზე, ყოველ ღამისთევაზე, ყოველ დაღლილ დილაზე მინდა გახსოვდეს, რომ გვერდით ვარ. მჯერა, რომ საუკეთესო ექიმი იქნები, იმიტომ რომ ახლაც კურნავ ყველას, ვინც შენ გვერდითაა. და ყველაზე მეტად მე.</p>
+<p>მადლობა, რომ ხარ ზუსტად ისეთი, როგორიც ხარ. არაფერი შეცვალო. არც ერთი პატარა რამ.</p>
+<div class="love-count" id="loveCount">0</div>
+<p class="love-cap">იმდენჯერ მიყვარხარ. ეს მრიცხველი ჯერ კიდევ მცირეა.</p>
+<p style="margin-top:18px">დღეს საღამოს მხოლოდ იცინე, იცეკვე და გაერთე. დანარჩენზე მე ვიზრუნებ.</p>
+<p class="sign">ძალიან, ძალიან, ძალიან მიყვარხარ 💖</p></div>`;
+const LETTER_S=`<div class="letter s">
+<h3>ძვირფასო მარი შ.,</h3>
+<p>ეს წერილი შენთვისაა: ჩვენი შეფისთვის, ქალაქის ყველაზე გემრიელი ხელების პატრონისთვის და ადამიანისთვის, ვისაც მარი ჯ. ასე ძალიან უყვარს.</p>
+<p>მადლობა, რომ მის გვერდით ხარ. მადლობა ყველა საუბრისთვის ღამის სამ საათზე, ყველა გაზიარებული სიცილისთვის და ყველა იმ დღისთვის, როცა მის გუნებას შენი თანდასწრება აკეთებდა. ასეთი მეგობარი იშვიათია და შენ ზუსტად ასეთი ხარ.</p>
+<p>ლამაზი ხარ, ჭკვიანი ხარ და შენს ხელში ჩვეულებრივი ინგრედიენტები ზეიმად იქცევა. დარწმუნებული ვარ, ერთ დღეს შენი სახელით რესტორანი გაიხსნება. პირველი მაგიდა ჩვენ დავჯავშნოთ, კარგი?</p>
+<p>დღეს საღამოს არაფერი მოამზადო. ახლა შენი ჯერია, რომ დაისვენო, იცინო და ისიამოვნო.</p>
+<p class="sign">დიდი მადლობით და სიყვარულით 🍰</p></div>`;
+function makeLock(btnId,tapsId,slotId,n,html,onOpen){let left=n;const b=document.getElementById(btnId),t=document.getElementById(tapsId);
+b.onclick=function(){if(left<=0)return;left--;b.style.transform=`scale(${1+(n-left)*.06}) rotate(${(left%2?-1:1)*8}deg)`;beep(400+(n-left)*90,.1,'triangle');
+if(left>0){t.textContent=`დარჩა ${left} კაკუნი`;return}
+b.textContent='💖';b.style.transform='scale(1.2)';t.textContent='გაიხსნა!';document.getElementById(slotId).innerHTML=html;
+setTimeout(()=>document.getElementById(slotId).scrollIntoView({behavior:'smooth',block:'start'}),200);onOpen&&onOpen()}}
+makeLock('lockJ','tapsJ','letterJ',7,LETTER_J,()=>{confetti(300,true);melody([523,659,784,1046,1318,1568]);setTimeout(()=>confetti(200,true),900);
+const el=document.getElementById('loveCount'),T=1000000000,dur=4200,t0=performance.now();
+(function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=Math.floor(T*e).toLocaleString('ka-GE')+(k>=1?'+':'');if(k<1)requestAnimationFrame(step);else{el.textContent='1 000 000 000 ×  ∞';confetti(160,true);melody([1046,1318,1568,2093])}})(t0)});
+makeLock('lockS','tapsS','letterS',3,LETTER_S,()=>{confetti(180,true);melody([659,784,988,1318])});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+if(!window.THREE){['runBox','stackBox'].forEach(id=>{const d=document.createElement('div');d.className='no3d';d.textContent='3D ძრავა ვერ ჩაიტვირთა. გადატვირთე გვერდი.';document.getElementById(id).appendChild(d)});return}
+const T=THREE,DPR=Math.min(2,window.devicePixelRatio||1);
+function heartGeo(depth=.45){const s=new T.Shape();s.moveTo(.5,.5);s.bezierCurveTo(.5,.5,.4,0,0,0);s.bezierCurveTo(-.6,0,-.6,.7,-.6,.7);s.bezierCurveTo(-.6,1.1,-.3,1.54,.5,1.9);s.bezierCurveTo(1.2,1.54,1.6,1.1,1.6,.7);s.bezierCurveTo(1.6,.7,1.6,0,1,0);s.bezierCurveTo(.7,0,.5,.5,.5,.5);
+const g=new T.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:6,bevelSize:.14,bevelThickness:.14,steps:1,curveSegments:24});g.center();g.rotateZ(Math.PI);return g}
+function emojiTex(e){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='96px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,64,72);const t=new T.CanvasTexture(c);return t}
+const texCache={};const tex=e=>texCache[e]||(texCache[e]=emojiTex(e));
+function lights(sc){sc.add(new T.AmbientLight(0xffffff,.55));const a=new T.PointLight(0xffffff,1.1);a.position.set(4,5,6);sc.add(a);const b=new T.PointLight(0x7fe3c6,.8);b.position.set(-5,-2,4);sc.add(b)}
+const visible=id=>!document.getElementById(id).hidden;
+
+/* ---- hero heart ---- */
+const hc=document.getElementById('hero3d');const hr=new T.WebGLRenderer({canvas:hc,alpha:true,antialias:true});hr.setPixelRatio(DPR);hr.setSize(190,170,false);
+const hs=new T.Scene(),hcam=new T.PerspectiveCamera(38,190/170,.1,100);hcam.position.z=6.2;lights(hs);
+const heart=new T.Mesh(heartGeo(),new T.MeshStandardMaterial({color:0xff4f8b,metalness:.35,roughness:.22,emissive:0x40001a}));hs.add(heart);
+let hv=1.2,drag=null,pulse=0;
+hc.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};hc.setPointerCapture(e.pointerId)});
+hc.addEventListener('pointermove',e=>{if(drag){hv=(e.clientX-drag.x)*.15;heart.rotation.y+=(e.clientX-drag.x)*.012;drag.x=e.clientX}});
+hc.addEventListener('pointerup',e=>{if(drag&&performance.now()-drag.t<220){pulse=1;confetti(120,true);melody([784,988,1175])}drag=null});
+
+/* ---- runner ---- */
+const R={};
+function initRun(){if(R.r)return;const box=document.getElementById('runBox');const cv=document.createElement('canvas');box.prepend(cv);
+R.r=new T.WebGLRenderer({canvas:cv,antialias:true});R.r.setPixelRatio(DPR);R.sc=new T.Scene();R.sc.background=new T.Color(0x140b24);R.sc.fog=new T.Fog(0x140b24,12,75);
+R.cam=new T.PerspectiveCamera(65,1,.1,200);R.cam.position.set(0,2.3,6.5);R.cam.lookAt(0,1,-12);lights(R.sc);
+R.rings=[];const cols=[0xff90bb,0x7fe3c6,0xffc75e,0xb08ae0];for(let i=0;i<22;i++){const m=new T.Mesh(new T.TorusGeometry(5.2,.06,8,48),new T.MeshBasicMaterial({color:cols[i%4]}));m.position.set(0,1.4,-i*7);R.sc.add(m);R.rings.push(m)}
+const lane=new T.MeshBasicMaterial({color:0x4c3478});[-3.3,-1.1,1.1,3.3].forEach(x=>{const m=new T.Mesh(new T.BoxGeometry(.06,.02,200),lane);m.position.set(x,-.2,-90);R.sc.add(m)});
+const sg=new T.BufferGeometry(),pts=[];for(let i=0;i<500;i++){const a=Math.random()*Math.PI*2,r=6+Math.random()*10;pts.push(Math.cos(a)*r,1.4+Math.sin(a)*r,-Math.random()*150)}sg.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+R.stars=new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:.12}));R.sc.add(R.stars);
+R.p=new T.Mesh(heartGeo(.35),new T.MeshStandardMaterial({color:0xff4f8b,metalness:.3,roughness:.25,emissive:0x50001f}));R.p.scale.setScalar(.55);R.p.position.set(0,1,0);R.sc.add(R.p);
+R.objs=[];R.playing=false;R.lane=0;R.best=0;try{R.best=+localStorage.getItem('mari-run')||0}catch(e){}document.getElementById('runBest').textContent='რეკორდი: '+R.best;
+sizeRun();
+let sx=null;cv.addEventListener('pointerdown',e=>{sx=e.clientX});cv.addEventListener('pointerup',e=>{if(sx===null||!R.playing)return;const dx=e.clientX-sx;if(Math.abs(dx)>30)moveLane(dx>0?1:-1);else{const r=cv.getBoundingClientRect();moveLane(e.clientX-r.left>r.width/2?1:-1)}sx=null})}
+function sizeRun(){const b=document.getElementById('runBox');R.r.setSize(b.clientWidth,440,false);R.cam.aspect=b.clientWidth/440;R.cam.updateProjectionMatrix()}
+function moveLane(d){R.lane=Math.max(-1,Math.min(1,R.lane+d));beep(520+d*80,.05,'triangle')}
+const KIND3=[{e:'💖',p:1,w:46},{e:'⭐',p:3,w:12},{e:'🥟',p:5,w:6},{e:'📚',p:-1,w:13},{e:'⏰',p:-1,w:12},{e:'💉',p:-1,w:11}];
+function pk(){let t=KIND3.reduce((s,k)=>s+k.w,0),r=Math.random()*t;for(const k of KIND3)if((r-=k.w)<0)return k;return KIND3[0]}
+function startRun(){initRun();R.objs.forEach(o=>R.sc.remove(o.s));R.objs=[];R.score=0;R.lives=3;R.speed=15;R.spawn=0;R.lane=0;R.playing=true;R.shake=0;
+document.getElementById('runOver').hidden=true;hudRun()}
+function hudRun(){document.getElementById('runScore').textContent='ქულა: '+R.score;document.getElementById('runLives').textContent='💖'.repeat(Math.max(0,R.lives))+'🖤'.repeat(3-Math.max(0,R.lives))}
+function endRun(){R.playing=false;const nb=R.score>R.best;if(nb){R.best=R.score;try{localStorage.setItem('mari-run',R.best)}catch(e){}document.getElementById('runBest').textContent='რეკორდი: '+R.best}
+document.getElementById('runTitle').textContent=R.score+' ქულა!';document.getElementById('runMsg').textContent=nb?'ახალი რეკორდი! ახლა მეორე მარიმ სცადოს 😏':R.score>60?'ფრენის ოსტატი! 🚀':'კარგი ფრენა იყო. კიდევ ერთხელ?';
+document.getElementById('runStart').textContent='კიდევ ერთხელ';document.getElementById('runOver').hidden=false;if(nb)confetti(180,true);melody([784,659,523,784,1046])}
+function tickRun(dt,t){if(!R.r||!visible('p-run'))return;const sp=R.playing?R.speed:4;
+R.rings.forEach((m,i)=>{m.position.z+=sp*dt;if(m.position.z>8)m.position.z-=22*7;m.rotation.z+=dt*.3});
+const pos=R.stars.geometry.attributes.position;for(let i=2;i<pos.array.length;i+=3){pos.array[i]+=sp*dt*1.5;if(pos.array[i]>8)pos.array[i]-=150}pos.needsUpdate=true;
+R.p.position.x+=(R.lane*2.2-R.p.position.x)*Math.min(1,dt*12);R.p.rotation.y+=dt*3;R.p.position.y=1+Math.sin(t*.005)*.12;
+if(R.playing){R.speed=Math.min(40,R.speed+dt*.35);R.spawn-=dt;if(R.spawn<=0){R.spawn=Math.max(.32,.9-(R.speed-15)*.02);const k=pk(),l=Math.floor(Math.random()*3)-1;
+const s=new T.Sprite(new T.SpriteMaterial({map:tex(k.e),transparent:true}));s.scale.set(1.5,1.5,1);s.position.set(l*2.2,1,-75);R.sc.add(s);R.objs.push({s,k,l})}
+R.objs=R.objs.filter(o=>{o.s.position.z+=R.speed*dt;o.s.material.rotation=Math.sin(t*.004+o.l)*.2;
+if(Math.abs(o.s.position.z)<.9&&o.l===R.lane){R.sc.remove(o.s);if(o.k.p>0){R.score+=o.k.p;beep(600+o.k.p*120,.08,'triangle')}else{R.lives--;R.shake=.35;beep(150,.25,'sawtooth',.06);if(R.lives<=0)endRun()}hudRun();return false}
+if(o.s.position.z>8){R.sc.remove(o.s);return false}return true})}
+if(R.shake>0){R.shake-=dt;R.cam.position.x=(Math.random()-.5)*.4;R.sc.background.setHex(0x3a0d24)}else{R.cam.position.x=0;R.sc.background.setHex(0x140b24)}
+R.r.render(R.sc,R.cam)}
+addEventListener('keydown',e=>{if(R.playing&&visible('p-run')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){moveLane(e.key==='ArrowLeft'?-1:1);e.preventDefault()}});
+document.getElementById('runStart').onclick=startRun;document.getElementById('runL').onclick=()=>R.playing&&moveLane(-1);document.getElementById('runR').onclick=()=>R.playing&&moveLane(1);
+
+/* ---- cake stack ---- */
+const S={};const H=.6;
+function initStack(){if(S.r)return;const box=document.getElementById('stackBox');const cv=document.createElement('canvas');box.prepend(cv);
+S.r=new T.WebGLRenderer({canvas:cv,antialias:true});S.r.setPixelRatio(DPR);S.sc=new T.Scene();S.sc.background=new T.Color(0x1f1236);
+S.cam=new T.OrthographicCamera(-1,1,1,-1,-100,200);S.camY=0;lights(S.sc);const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(5,10,3);S.sc.add(dl);
+const plate=new T.Mesh(new T.CylinderGeometry(3.4,3.1,.25,48),new T.MeshStandardMaterial({color:0xf4eef8,roughness:.3,metalness:.2}));plate.position.y=-H/2-.15;S.sc.add(plate);
+S.layers=[];S.fall=[];S.playing=false;S.best=0;try{S.best=+localStorage.getItem('mari-stack')||0}catch(e){}document.getElementById('stackBest').textContent='რეკორდი: '+S.best;
+sizeStack();resetStack();
+cv.addEventListener('pointerdown',()=>{if(S.playing)place()})}
+function sizeStack(){const b=document.getElementById('stackBox'),w=b.clientWidth,h=440,a=w/h,f=6.5;S.r.setSize(w,h,false);S.cam.left=-f*a;S.cam.right=f*a;S.cam.top=f;S.cam.bottom=-f;S.cam.updateProjectionMatrix()}
+const box3=new T.BoxGeometry(1,1,1);
+function mkLayer(i,w,d,x,z){const c=new T.Color().setHSL(((330+i*14)%360)/360,.65,i%2?.72:.62);const m=new T.Mesh(box3,new T.MeshStandardMaterial({color:c,roughness:.45}));m.scale.set(w,H,d);m.position.set(x,i*H,z);S.sc.add(m);return{m,w,d,x,z}}
+function resetStack(){S.layers.forEach(l=>S.sc.remove(l.m));S.fall.forEach(f=>S.sc.remove(f.m));S.layers=[];S.fall=[];S.layers.push(mkLayer(0,3,3,0,0));S.cur=null;S.combo=0;S.camY=0}
+function nextLayer(){const p=S.layers[S.layers.length-1],i=S.layers.length;S.axis=i%2?'x':'z';const L=mkLayer(i,p.w,p.d,p.x,p.z);L[S.axis]=-6;S.dir=1;S.cur=L;applyPos(L)}
+function applyPos(L){L.m.position.x=L.x;L.m.position.z=L.z;L.m.scale.x=L.w;L.m.scale.z=L.d}
+function place(){const c=S.cur,p=S.layers[S.layers.length-1],ax=S.axis,sz=ax==='x'?p.w:p.d;let d=c[ax]-p[ax];
+if(Math.abs(d)<.15){d=0;S.combo++;beep(880+S.combo*80,.12,'triangle')}else{S.combo=0;beep(520,.08,'square',.04)}
+const ov=sz-Math.abs(d);if(ov<=0){S.fall.push({m:c.m,vy:0,vr:.03});S.cur=null;return endStack()}
+if(d!==0){const cutLen=Math.abs(d),cutC=p[ax]+Math.sign(d)*sz/2+d/2;const f=mkLayer(S.layers.length,ax==='x'?cutLen:c.w,ax==='z'?cutLen:c.d,ax==='x'?cutC:c.x,ax==='z'?cutC:c.z);f.m.material.color.copy(c.m.material.color);S.fall.push({m:f.m,vy:0,vr:(Math.random()-.5)*.08})}
+c[ax]=p[ax]+d/2;if(ax==='x')c.w=ov;else c.d=ov;applyPos(c);S.layers.push(c);
+const n=S.layers.length-1;document.getElementById('stackScore').textContent='ფენა: '+n;document.getElementById('stackCombo').textContent=S.combo>1?'იდეალური ×'+S.combo:(S.combo===1?'იდეალური!':'');
+if(n%10===0)confetti(80,true);nextLayer()}
+function startStack(){initStack();resetStack();S.playing=true;document.getElementById('stackOver').hidden=true;document.getElementById('stackScore').textContent='ფენა: 0';document.getElementById('stackCombo').textContent='';nextLayer()}
+function endStack(){S.playing=false;const n=S.layers.length-1,nb=n>S.best;if(nb){S.best=n;try{localStorage.setItem('mari-stack',n)}catch(e){}document.getElementById('stackBest').textContent='რეკორდი: '+n}
+document.getElementById('stackTitle').textContent=n+' ფენიანი ტორტი!';
+document.getElementById('stackMsg').textContent=n>=25?'ეს უკვე საქორწილო ტორტია 💍 შეფ მარი ამაყობს!':n>=12?'შესანიშნავი ტორტია! ქონდიტერია გელოდება 🧁':'გემრიელი დასაწყისია! კიდევ სცადე 🍰';
+document.getElementById('stackStart').textContent='ახალი ტორტი';setTimeout(()=>{document.getElementById('stackOver').hidden=false},700);if(nb)confetti(180,true);melody([659,523,392])}
+function tickStack(dt){if(!S.r||!visible('p-stack'))return;
+if(S.playing&&S.cur){const sp=4+(S.layers.length)*.12;S.cur[S.axis]+=S.dir*sp*dt;if(Math.abs(S.cur[S.axis])>6){S.cur[S.axis]=Math.sign(S.cur[S.axis])*6;S.dir*=-1}applyPos(S.cur)}
+S.fall=S.fall.filter(f=>{f.vy-=dt*14;f.m.position.y+=f.vy*dt;f.m.rotation.x+=f.vr;f.m.rotation.z+=f.vr;if(f.m.position.y<S.camY-20){S.sc.remove(f.m);return false}return true});
+const target=Math.max(0,(S.layers.length-4)*H);S.camY+=(target-S.camY)*Math.min(1,dt*4);
+if(!S.playing&&!S.cur){S.sc.rotation.y+=dt*.25}else S.sc.rotation.y*=.9;
+S.cam.position.set(9,9+S.camY,9);S.cam.lookAt(0,S.camY,0);S.r.render(S.sc,S.cam)}
+document.getElementById('stackStart').onclick=startStack;
+addEventListener('keydown',e=>{if(e.code==='Space'&&S.playing&&visible('p-stack')){place();e.preventDefault()}});
+
+/* ---- tabs for 3D ---- */
+const t3=[...document.querySelectorAll('#tabs3 .tab')];
+t3.forEach(t=>t.addEventListener('click',()=>{t3.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.p).hidden=x!==t});beep(700,.08);if(t.dataset.p==='p-run'){initRun();sizeRun()}else{initStack();sizeStack()}}));
+addEventListener('resize',()=>{if(R.r)sizeRun();if(S.r)sizeStack()});
+initRun();
+
+/* ---- one loop ---- */
+let last=performance.now();
+(function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+if(!drag){heart.rotation.y+=hv*dt;hv+=(1.2-hv)*dt}heart.rotation.x=Math.sin(t*.0012)*.25;pulse=Math.max(0,pulse-dt*2);heart.scale.setScalar(1+Math.sin(t*.006)*.04+pulse*.35);hr.render(hs,hcam);
+tickRun(dt,t);tickStack(dt);requestAnimationFrame(loop)})(last);
+})();
+</script>
+
+</body></html>
